@@ -1,58 +1,35 @@
--- 1. lazy.nvim 本体のインストール（未インストールの場合のみ実行される）
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
-  vim.fn.system({
-    "git", "clone", "--filter=blob:none",
-    "https://github.com/folke/lazy.nvim.git", "--branch=stable", lazypath,
-  })
-end
-vim.opt.rtp:prepend(lazypath)
+require 'options'
+require 'extensions'
 
--- 2. プラグインのリストを設定
-require("lazy").setup({
-  -- ここに好きなプラグインを並べていく --
-  
-  -- カラースキーム（見た目をカッコよくする）
-  { "rebelot/kanagawa.nvim", name = "kanagawa" },
+-- 基本設定
+local opt = vim.opt
 
-  -- ステータスライン（画面下の情報をリッチに）
-  { "nvim-lualine/lualine.nvim", dependencies = { "nvim-tree/nvim-web-devicons" } },
+-- 「※」等の記号を打つと、半角文字と重なる問題がある。「※」などを全角文字の幅で表示するために設定する
+opt.ambiwidth = 'double'
 
-  -- ファイルツリー（左側にファイル一覧を出す）
-  { "nvim-tree/nvim-tree.lua", dependencies = { "nvim-tree/nvim-web-devicons" } },
+-- 新しい行を改行で追加した時に、ひとつ上の行のインデントを引き継がせます。
+opt.autoindent = true
+opt.smartindent = true
+-- smartindent と cindent を両方 true にしたときは、cindent のみ true になるようです。
+-- opt.cindent = true
+-- -- カーソルが存在する行にハイライトを当ててくれます。
+opt.cursorline = true
+opt.number = true         -- 行番号
+opt.relativenumber = true -- 相対行番号
+opt.tabstop = 2           -- タブ幅
+opt.shiftwidth = 2        -- インデント幅
+opt.expandtab = true      -- タブをスペースに
+opt.termguicolors = true  -- トゥルーカラー
 
-  -- シンタックスハイライト（コードを綺麗に色分け）
-  {
-    "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate",
-    config = function()
-      local configs = require("nvim-treesitter.configs")
+vim.g.mapleader = " "         -- Leaderキーをスペースに
+vim.api.nvim_set_var('loaded_netrw', 1)
+vim.api.nvim_set_var('loaded_netrwPlugin', 1)
+vim.diagnostic.config({
+  virtual_text = true,
+  signs = true,
+  underline = true,
+  update_in_insert = false,
+  severity_sort = true,
+})
 
-      configs.setup({
-        -- 常にインストールしておくパーサーを指定
-        ensure_installed = { "lua", "vim", "vimdoc", "query", "bash", "markdown", "markdown_inline" },
-        
-        -- インストールを同期的に行うか（false推奨）
-        sync_install = false,
 
-        -- 新しい言語ファイルを開いたときに自動でパーサーをインストールするか
-        auto_install = true,
-
-        -- シンタックスハイライトを有効にする
-        highlight = {
-          enable = true,
-          -- 一部の大きなファイルで重くなる場合は追加の設定が必要ですが、基本は true でOK
-          additional_vim_regex_highlighting = false,
-        },
-      })
-    end
-  },
-  })
-
--- 3. インストールしたプラグインの有効化設定
-vim.cmd("colorscheme kanagawa") -- テーマを適用
-require('lualine').setup()      -- ステータスライン起動
-require('nvim-tree').setup()    -- ファイルツリー起動
--- スペース + e でファイルツリーを開閉
-vim.g.mapleader = " "
-vim.keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>")

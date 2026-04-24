@@ -1,0 +1,8 @@
+require('mason').setup {
+  ui = {
+    check_outdated_packages_on_open = false,
+    border = 'single',
+  },
+}
+
+require('mason-lspconfig').setup()
