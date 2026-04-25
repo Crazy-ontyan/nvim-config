@@ -17,7 +17,8 @@ require('packer').startup{
     'nvim-lualine/lualine.nvim',
     config = function() require 'extensions.lualine' end,
     requires = {
-      'nvim-tree/nvim-web-devicons', 'rmehri01/onenord.nvim', 'lewis6991/gitsigns.nvim',
+      'nvim-tree/nvim-web-devicons', 'rmehri01/onenord.nvim',
+      'neovim/nvim-lspconfig', 'lewis6991/gitsigns.nvim', 'SmiteshP/nvim-navic',
     },
   }
 
@@ -73,6 +74,39 @@ require('packer').startup{
      'williamboman/mason-lspconfig.nvim',
     }
   }
+
+  use {
+    'SmiteshP/nvim-navic',
+    config = function() require 'extensions.nvim-navic' end,
+    requires = 'neovim/nvim-lspconfig',
+  }
+
+  use {
+    "hasansujon786/nvim-navbuddy",
+    config = function() require 'extensions.nvim-navbuddy' end,
+    requires = {
+      'neovim/nvim-lspconfig', 'SmiteshP/nvim-navic', 'MunifTanjim/nui.nvim', 'numToStr/Comment.nvim', 'nvim-telescope/telescope.nvim'
+    },
+  }
+
+  use {
+    'hrsh7th/nvim-cmp',
+    config = function() require 'extensions.nvim-cmp' end,
+    requires = {
+      'hrsh7th/cmp-nvim-lsp',
+      'hrsh7th/cmp-buffer',
+      'hrsh7th/cmp-cmdline',
+      'hrsh7th/cmp-path',
+      {
+        'L3MON4D3/LuaSnip',
+        tag = "v1.*",
+        run = 'make install_jsregexp',
+        config = function() require 'extensions.luasnip' end,
+        requires = { 'saadparwaiz1/cmp_luasnip', 'rafamadriz/friendly-snippets' },
+      }
+    }
+  }
+
 
 
 

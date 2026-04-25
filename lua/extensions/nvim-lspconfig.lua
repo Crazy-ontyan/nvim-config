@@ -1,3 +1,26 @@
+local lua_ls_config = {
+  settings = {
+    Lua = {
+      runtime = { version = 'LuaJIT' },
+      diagnostics = { globals = { 'vim' } },
+    },
+  },
+}
+
+-- Neovim 0.11+ API (preferred) with fallback for older releases.
+if vim.lsp and vim.lsp.config and vim.lsp.enable then
+  vim.lsp.config('lua_ls', lua_ls_config)
+  vim.lsp.enable('lua_ls')
+else
+  require('lspconfig').lua_ls.setup(lua_ls_config)
+end
+
+if vim.fn.exists(':LspInfo') == 0 then
+  vim.api.nvim_create_user_command('LspInfo', function()
+    vim.cmd('checkhealth vim.lsp')
+  end, { desc = 'Show LSP health information' })
+end
+
 -- Global mappings.
 -- See `:help vim.diagnostic.*` for documentation on any of the below functions
 vim.keymap.set('n', '<space>e', vim.diagnostic.open_float)
@@ -10,8 +33,6 @@ vim.keymap.set('n', '<space>q', vim.diagnostic.setloclist)
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('UserLspConfig', {}),
   callback = function(ev)
-    -- Enable completion triggered by <c-x><c-o>
-    vim.bo[ev.buf].omnifunc = 'v:lua.vim.lsp.omnifunc'
 
     -- Buffer local mappings.
     -- See `:help vim.lsp.*` for documentation on any of the below functions
@@ -36,4 +57,5 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end, opts)
   end,
 })
+
 
