@@ -33,10 +33,17 @@ cmp.setup {
   },
 
   snippet = {
-     expand = function(args)
-       luasnip.lsp_expand(args.body)
-     end,
-   },
+    expand = function(args)
+    luasnip.lsp_expand(args.body)
+    end,
+  },
+
+  formatting = {
+    format = require('lspkind').cmp_format {
+      mode = 'symbol',
+      preset = 'codicons',
+    },
+  },
 }
 
 cmp.setup.cmdline(':', {

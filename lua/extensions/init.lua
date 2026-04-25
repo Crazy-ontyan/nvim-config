@@ -97,6 +97,7 @@ require('packer').startup{
       'hrsh7th/cmp-buffer',
       'hrsh7th/cmp-cmdline',
       'hrsh7th/cmp-path',
+      'onsails/lspkind-nvim',
       {
         'L3MON4D3/LuaSnip',
         tag = "v1.*",
@@ -106,6 +107,19 @@ require('packer').startup{
       }
     }
   }
+
+  use {
+    'j-hui/fidget.nvim',
+    config = function() require 'extensions.fidget' end,
+    requires = 'neovim/nvim-lspconfig',
+  }
+
+  use {
+    'folke/trouble.nvim',
+    config = function () require 'extensions.trouble' end,
+    requires = 'nvim-tree/nvim-web-devicons',
+  }
+
 
 
 
